@@ -2,8 +2,9 @@ from dataclasses import dataclass
 from multiprocessing import Queue as mpQueue
 
 # Local files
-import db
-import waller_lib as waller
+from waller import db
+from waller import waller_lib as waller
+
 
 @dataclass
 class JobItem:

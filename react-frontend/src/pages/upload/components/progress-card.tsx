@@ -64,10 +64,10 @@ export default function ProgressCard(props: {
           <div className="flex w-full flex-col gap-2">
             {/* Title, size, and progress */}
             <div className="space-y-px">
-              <p className="text-foreground/80 text-md line-clamp-1 font-medium">
+              <p className="text-md line-clamp-1 font-medium text-foreground/80">
                 {props.image.name}
               </p>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {formatBytes(props.image.size)}
               </p>
             </div>
@@ -80,12 +80,12 @@ export default function ProgressCard(props: {
             type="button"
             variant="outline"
             size="icon"
-            className="hover:bg-destructive size-7"
+            className="size-7 hover:bg-destructive"
             onClick={() => {
               props.onCancel().catch(logError);
             }}
           >
-            <Cross2Icon className="size-4 " aria-hidden="true" />
+            <Cross2Icon className="size-4" aria-hidden="true" />
             <span className="sr-only">Remove file</span>
           </Button>
         </div>

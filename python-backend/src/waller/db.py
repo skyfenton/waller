@@ -1,4 +1,5 @@
 import sqlite3
+
 from dotenv import dotenv_values
 
 # NOTE Uses "production" db for testing, needs change?
@@ -42,7 +43,7 @@ def setup():
             (0, "uploading"),
             (1, "queued"),
             (2, "processing"),
-            (3, "done")    
+            (3, "done")
         """,
     )
 

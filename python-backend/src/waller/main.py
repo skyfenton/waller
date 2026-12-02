@@ -14,8 +14,8 @@ import os
 import shutil
 
 # Local files
-import db
-from app import create_app
+from waller import db
+from waller.app import create_app
 
 app = create_app(os.environ.get("WALLER_PROCESS_MODE", "model"))
 

@@ -2,12 +2,11 @@ import io
 from unittest import mock
 
 import pytest
+from fastapi.testclient import TestClient
 from PIL import Image
 
-import db
-import main
-import app as WallerAPI
-from fastapi.testclient import TestClient
+from waller import app as WallerAPI
+from waller import db, main
 
 
 def make_png_bytes() -> bytes:
@@ -20,7 +19,7 @@ def make_png_bytes() -> bytes:
 @pytest.fixture()
 def test_client():
     main.reset_storage()
-    with TestClient(WallerAPI.create_app(multiprocess='none')) as client:
+    with TestClient(WallerAPI.create_app(multiprocess="none")) as client:
         yield client  # testing happens here
 
 
@@ -46,8 +45,8 @@ def test_upload_invalid_image_content(test_client):
     assert res.json() == {"detail": "Invalid image file"}
 
 
-@mock.patch("routes.queue_job")
-@mock.patch("routes.save_file")
+@mock.patch("waller.routes.queue_job")
+@mock.patch("waller.routes.save_file")
 def test_upload_success(
     save_file: mock.AsyncMock, queue_job: mock.AsyncMock, test_client
 ):

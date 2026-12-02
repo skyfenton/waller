@@ -24,3 +24,8 @@ outputs = []
 description = "Run pytest suite"
 depends = ["install"]
 run = "uv run pytest"
+
+[tasks.lint]
+description = "Run Ruff linter and formatter checks"
+depends = ["install"]
+run = ["uv run ruff check", "uv run ruff format --check"]

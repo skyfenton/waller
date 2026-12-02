@@ -19,3 +19,8 @@ run = 'pnpm exec vite --host "${HOST:-localhost}" --port "${PORT:-5173}"'
 sources = ["src/**"]
 # Never skip this long-running task when sources are unchanged
 outputs = []
+
+[tasks.lint]
+description = "Run ESLint and TypeScript type checks"
+depends = ["install"]
+run = ["pnpm lint", "pnpm exec tsc --noEmit"]

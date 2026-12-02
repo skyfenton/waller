@@ -85,13 +85,13 @@ interface FileUploaderProps extends React.HTMLAttributes<HTMLDivElement> {
 export function SingleFileUploader(props: FileUploaderProps) {
   // Unpacks props into consts based on name, remaining passed to Dropzone
   const {
-    value: valueProp,
+    // value: valueProp,
     // onValueChange,
     onUpload,
     // onCancel,
     accept = { 'image/*': [] },
     maxSize = 1024 * 1024 * 2,
-    disabled = false,
+    // disabled = false,
     className,
     ...dropzoneProps
   } = props;
@@ -159,8 +159,8 @@ export function SingleFileUploader(props: FileUploaderProps) {
           <div
             {...getRootProps()}
             className={cn(
-              'group relative grid h-52 w-full cursor-pointer place-items-center rounded-lg border-2 border-dashed border-muted-foreground/25 px-5 py-2.5 text-center transition hover:bg-muted/25',
-              'ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+              'border-muted-foreground/25 hover:bg-muted/25 group relative grid h-52 w-full cursor-pointer place-items-center rounded-lg border-2 border-dashed px-5 py-2.5 text-center transition',
+              'ring-offset-background focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
               isDragActive && 'border-muted-foreground/50',
               // isDisabled && 'pointer-events-none opacity-60',
               className
@@ -171,20 +171,20 @@ export function SingleFileUploader(props: FileUploaderProps) {
             <div className="flex flex-col items-center justify-center gap-4 sm:px-5">
               <div className="rounded-full border border-dashed p-3">
                 <UploadIcon
-                  className="text-muted-foreground size-7"
+                  className="size-7 text-muted-foreground"
                   aria-hidden="true"
                 />
               </div>
               {isDragActive ? (
-                <p className="text-muted-foreground font-medium">
+                <p className="font-medium text-muted-foreground">
                   Drop the file here
                 </p>
               ) : (
                 <div className="space-y-px">
-                  <p className="text-muted-foreground font-medium">
+                  <p className="font-medium text-muted-foreground">
                     Drag {`'n'`} drop an image here, or click to select an image
                   </p>
-                  <p className="text-muted-foreground/70 text-sm">
+                  <p className="text-sm text-muted-foreground/70">
                     {`You can upload an image with a max size of 
                     ${formatBytes(maxSize)}`}
                   </p>

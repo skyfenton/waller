@@ -1,0 +1,38 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "python-backend/**"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "python-backend/**"
+      - ".github/workflows/backend.yml"
+
+defaults:
+  run:
+    working-directory: python-backend
+
+jobs:
+  lint:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "python-backend/uv.lock"
+
+      - name: Check lockfile and install lint dependencies
+        run: uv sync --locked --only-group lint
+
+      - name: Run Ruff linter
+        run: uv run --no-sync ruff check
+
+      - name: Run Ruff formatter check
+        run: uv run --no-sync ruff format --check
