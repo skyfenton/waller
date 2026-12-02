@@ -4,29 +4,29 @@ segmentation jobs.
 """
 
 # API framework
+# Standard library
+import multiprocessing as mp
+import os
+import time
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-# Standard library
-import multiprocessing as mp
-import os
-from contextlib import asynccontextmanager
-
 # Local files
-import processing
-import routes
-import db
-import time
+from waller import db, processing, routes
 
 # TODO replace with env variable
 ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
 
 def create_lifespan(queue_handler):
     """
     Factory to create a lifespan handler for child processes and assign a
     queue for process jobs to app.
     """
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         request_q = mp.Queue()
@@ -37,6 +37,7 @@ def create_lifespan(queue_handler):
         yield
         # kill model queue when app is closed
         loop.kill()
+
     return lifespan
 
 
@@ -65,7 +66,6 @@ def dummy_loop(request_q: mp.Queue):
                 WHERE JobID = {job.id}"""
         )
 
-    
 
 def setup_storage():
     """
@@ -79,7 +79,7 @@ def setup_storage():
     db.setup()
 
 
-def create_app(multiprocess='model') -> FastAPI:
+def create_app(multiprocess="model") -> FastAPI:
     """
     Wrapper to create FastAPI app with middleware and routes
     Args:
@@ -91,7 +91,7 @@ def create_app(multiprocess='model') -> FastAPI:
 
     Returns:
         FastAPI: FastAPI app object
-        
+
     Todo:
         * Define multiprocess as some kind of enum to limit multiprocessing
           'modes'. Should let user know when they call function with a malformed
@@ -101,14 +101,14 @@ def create_app(multiprocess='model') -> FastAPI:
     setup_storage()
 
     match multiprocess:
-        case 'model':
+        case "model":
             lifespan = create_lifespan(processing.model_loop)
-        case 'dummy':
+        case "dummy":
             lifespan = create_lifespan(dummy_loop)
         case _:
             lifespan = None
-    
-    app = FastAPI(lifespan=lifespan) 
+
+    app = FastAPI(lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=ORIGINS,

@@ -17,3 +17,7 @@ depends = ["//python-backend:install", "//react-frontend:install"]
 [tasks.test]
 description = "Run tests in every project"
 depends = ["//python-backend:test"]
+
+[tasks.lint]
+description = "Run linters and checks in every project"
+depends = ["//python-backend:lint", "//react-frontend:lint"]

@@ -1,4 +1,10 @@
 # API framework
+# Standard library
+from pathlib import Path
+from typing import Annotated
+
+# Async processing
+import aiofiles
 from fastapi import (
     APIRouter,
     FastAPI,
@@ -8,21 +14,13 @@ from fastapi import (
     UploadFile,
     status,
 )
-from pydantic import BaseModel
-
-# Async processing
-import aiofiles
-
-# Standard library
-from pathlib import Path
-from typing import Annotated
 
 # Third party
 from PIL import Image
+from pydantic import BaseModel
 
 # Local files
-import db
-import processing
+from waller import db, processing
 
 router = APIRouter()
 
@@ -221,7 +219,7 @@ async def get_data(id: int, request: Request) -> dict:
 
     res = db.exec_query(
         f"""SELECT Statuses.Desc
-            FROM Jobs JOIN Statuses USING (StatusID) 
+            FROM Jobs JOIN Statuses USING (StatusID)
             WHERE Jobs.JobID = {id}"""
     )
     if not res:
