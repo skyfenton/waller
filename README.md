@@ -2,7 +2,7 @@
 
 Full-stack app that replaces walls in user-uploaded images
 with custom textures using an image segmentation model
-[mask2former-swin-large-ade-semantic](https://huggingface.co/facebook/mask2former-swin-large-ade-semantic).
+([mask2former-swin-large-ade-semantic](https://huggingface.co/facebook/mask2former-swin-large-ade-semantic)).
 
 (Screenshots coming soon)
 
